@@ -1,0 +1,151 @@
+:root {
+  --bg-color: #FAF3E0;
+  --box-color: #CBDFEA;
+  --hover-color: #C8C2BC;
+  --border-color: #4B3935;
+  --text-color: #4B3935;
+  --winner-color: #708090;
+  --draw-color: #C8C2BC;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.heading {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+.instruction {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.boxAlignment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* The 3x3 grid */
+#alignmentDiv {
+  display: grid;
+  grid-template-columns: repeat(3, 60px);
+  gap: 10px;
+  justify-content: center;
+  align-content: center;
+  margin: 20px auto;
+  padding: 10px;
+  background-color: transparent;
+}
+
+/* Each box */
+.box {
+  width: 60px;
+  height: 60px;
+  background-color: var(--box-color);
+  border: 2px solid var(--border-color);
+  font-size: 24px;
+  text-align: center;
+  line-height: 60px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  border-radius: 12px;
+  user-select: none;
+}
+
+.box:hover {
+  background-color: var(--hover-color);
+  transform: scale(1.05);
+}
+
+/* This is the 10th element inside grid – the message */
+.result {
+   grid-column: 1 / span 3; /* span all columns */
+  grid-row: 2; /* place it in 2nd row */
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 10px;
+  color: #4B3935;
+  background-color: #C8C2BC;
+  border-radius: 10px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Restart Button */
+.restartBtn {
+  padding: 10px 20px;
+  background-color: var(--winner-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 10px;
+}
+
+.restartBtn:hover {
+  background-color: #5a6c7b;
+  transform: scale(1.05);
+}
+
+/* Confetti Prep */
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Responsive for small screens */
+@media (max-width: 400px) {
+  .boxAlignment{
+    justify-content: center;
+   }
+
+  #alignmentDiv {
+    grid-template-columns: repeat(3, 50px);
+    gap: 8px;
+  }
+
+  .box {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    line-height: 50px;
+  }
+
+  .result {
+    font-size: 18px;
+    padding: 8px;
+  }
+
+  .restartBtn {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}
